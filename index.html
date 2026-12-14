@@ -1,1478 +1,208 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Viewport configuration for responsive layout across mobile, tablet, and desktop -->
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta charset="UTF-8" />
-  <title>pradeep@schmalkalden:~ — Working Student Portfolio</title>
-
-  <!-- Load Tailwind CSS for responsive layout and utility styling -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Load crisp monospace fonts (JetBrains Mono & Fira Code) plus Inter for classic readable view -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Pradeep Aluvala — IT Infrastructure & Automation Engineer. M.Sc. Applied Computer Science student at Hochschule Schmalkalden seeking Werkstudent roles in Germany from Jan/Feb 2027."
+  />
+  <title>Pradeep Aluvala — IT Infrastructure &amp; Automation Engineer</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
     rel="stylesheet"
   />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            mono: ['"JetBrains Mono"', '"Fira Code"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
-            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <style>
-    /* Custom scrollbar and subtle terminal polish */
-    :root {
-      --bg-canvas: #090d16;
-      --bg-terminal: #0e1422;
-      --bg-elevated: #151e32;
-      --border-subtle: #243049;
-      --text-primary: #e6edf7;
-      --text-muted: #8fa1bf;
-      --accent-green: #34d399;
-      --accent-cyan: #38bdf8;
-      --accent-amber: #fbbf24;
-      --accent-violet: #a78bfa;
-      --accent-rose: #fb7185;
-    }
-
-    body {
-      background-color: var(--bg-canvas);
-      color: var(--text-primary);
-      font-family: 'JetBrains Mono', 'Fira Code', monospace;
-      overflow-x: hidden;
-    }
-
-    /* Subtle CRT / scanline-free depth */
-    .terminal-window {
-      background: linear-gradient(180deg, rgba(16, 24, 40, 0.98) 0%, rgba(11, 16, 28, 0.99) 100%);
-      box-shadow:
-        0 25px 60px -15px rgba(0, 0, 0, 0.75),
-        0 0 0 1px rgba(56, 189, 248, 0.12);
-    }
-
-    /* Custom thin scrollbars inside output area */
-    .terminal-scroll::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    .terminal-scroll::-webkit-scrollbar-track {
-      background: rgba(15, 23, 42, 0.5);
-      border-radius: 9999px;
-    }
-    .terminal-scroll::-webkit-scrollbar-thumb {
-      background: rgba(100, 116, 139, 0.45);
-      border-radius: 9999px;
-    }
-    .terminal-scroll::-webkit-scrollbar-thumb:hover {
-      background: rgba(148, 163, 184, 0.65);
-    }
-
-    /* Blinking block/bar cursor indicator */
-    @keyframes blinkPulse {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0.15; }
-    }
-    .cursor-blink {
-      animation: blinkPulse 1.1s infinite;
-    }
-
-    /* Smooth fade-in for newly printed terminal blocks */
-    @keyframes lineEnter {
-      from {
-        opacity: 0;
-        transform: translateY(4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .line-enter {
-      animation: lineEnter 0.16s ease-out forwards;
-    }
-  </style>
+  <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body class="min-h-screen w-full antialiased selection:bg-sky-500/30 selection:text-sky-200">
-  <!-- Main responsive page wrapper -->
-  <div class="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-3 py-4 sm:px-6 sm:py-6">
-    <!-- Top Utility Bar: Mode Switcher + Customization Hint -->
-    <header class="mb-3 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/90 bg-slate-900/70 px-4 py-2.5 backdrop-blur">
-      <div class="flex items-center gap-2.5">
-        <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]"></span>
-        <span class="text-xs font-semibold tracking-wide text-slate-200 sm:text-sm">
-          DEVOPS // CLOUD // NETWORKING // LINUX
-        </span>
-        <span class="hidden rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 text-[11px] font-medium text-sky-300 md:inline-block">
-          Working Student (Werkstudent) Prototype
-        </span>
-      </div>
+<body id="top">
+  <!-- Skip link lets keyboard users jump straight to main content without tabbing through header links -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
 
-      <!-- View Mode Toggle: Interactive Terminal vs. Plain / Recruiter View -->
-      <div class="flex items-center gap-2" role="group" aria-label="Portfolio view mode">
-        <button
-          id="btn-terminal-mode"
-          type="button"
-          class="rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/30 focus:outline-none focus:ring-2 focus:ring-sky-400"
-        >
-          &gt;_ Terminal View
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-prompt">pradeep@sre:~$</span>
+        <span class="brand-name">Pradeep Aluvala</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+        <button type="button" id="btn-launch-terminal" class="btn btn-secondary btn-sm">
+          Terminal
         </button>
-        <button
-          id="btn-classic-mode"
-          type="button"
-          class="rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400"
-        >
-          📄 Plain / Recruiter View
-        </button>
-      </div>
-    </header>
+      </nav>
+    </div>
+  </header>
 
-    <!-- Toast / Status Banner (replaces alert/confirm cleanly) -->
-    <div
-      id="status-toast"
-      class="pointer-events-none fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-xl border border-emerald-400/40 bg-slate-900/95 px-4 py-3 text-xs text-emerald-200 shadow-2xl backdrop-blur"
-      role="status"
-      aria-live="polite"
-    ></div>
+  <!-- Main content is populated from js/data.js via js/portfolio.js so data has a single source of truth;
+       <noscript> provides immediate baseline text when JavaScript is unavailable. -->
+  <main id="main-content" class="container page-main">
+    <noscript>
+      <section class="panel noscript-panel">
+        <h2>Pradeep Aluvala — IT Infrastructure &amp; Automation Engineer</h2>
+        <p>
+          M.Sc. Applied Computer Science student at Hochschule Schmalkalden in Germany with over two
+          years of enterprise IT experience at CtrlS Datacenters. Werkstudent available Jan/Feb 2027.
+        </p>
+        <p>
+          Contact: <a href="mailto:aluvalapradeep9@gmail.com">aluvalapradeep9@gmail.com</a> •
+          <a href="https://github.com/Pradeepaluvala">GitHub</a> •
+          <a href="https://www.linkedin.com/in/pradeep-aluvala-943260213/">LinkedIn</a>
+        </p>
+      </section>
+    </noscript>
 
-    <!-- ========================================================= -->
-    <!-- MODE 1: INTERACTIVE LINUX TERMINAL PORTFOLIO              -->
-    <!-- ========================================================= -->
-    <main id="terminal-view" class="terminal-window flex flex-1 flex-col overflow-hidden rounded-2xl border border-slate-800">
-      <!-- Window Title Bar (macOS/Linux hybrid chrome) -->
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800/90 bg-slate-900/90 px-4 py-2.5">
-        <div class="flex items-center gap-2">
-          <span class="h-3 w-3 rounded-full bg-rose-500/85"></span>
-          <span class="h-3 w-3 rounded-full bg-amber-400/85"></span>
-          <span class="h-3 w-3 rounded-full bg-emerald-400/85"></span>
-          <span id="window-title-path" class="ml-2 text-xs text-slate-400 sm:text-sm">
-            pradeep@schmalkalden: ~
-          </span>
+    <section class="hero-band" aria-labelledby="hero-name">
+      <div class="hero-copy">
+        <div class="hero-meta-row">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="hero-availability" class="status-label"></span>
         </div>
+        <h1 id="hero-name"></h1>
+        <p id="hero-headline" class="hero-role"></p>
+        <p id="hero-intro" class="hero-summary"></p>
+        <div id="hero-tags" class="tag-row" aria-label="Focus areas"></div>
 
-        <div class="flex items-center gap-2 text-[11px] text-slate-400">
-          <span class="hidden sm:inline">Tab: autocomplete</span>
-          <span class="hidden sm:inline">•</span>
-          <span class="hidden sm:inline">↑/↓: history</span>
-          <span class="hidden md:inline">•</span>
-          <span class="hidden md:inline">Ctrl+L: clear</span>
-          <button
-            id="btn-clear-terminal"
-            type="button"
-            class="rounded-md border border-slate-700/80 bg-slate-800/70 px-2.5 py-1 text-[11px] font-medium text-slate-300 transition hover:border-rose-400/50 hover:text-rose-200"
-            title="Clear terminal screen (Ctrl+L)"
-          >
-            clear
+        <div class="hero-actions">
+          <a id="btn-download-cv" href="resume.pdf" download class="btn btn-primary">
+            Download CV
+          </a>
+          <a href="#projects" class="btn btn-secondary">Explore Projects</a>
+          <button type="button" id="btn-hero-terminal" class="btn btn-ghost">
+            Terminal
           </button>
-        </div>
-      </div>
-
-      <!-- Quick Command Chips Bar (Immediate discovery for recruiters & mobile users) -->
-      <div class="flex flex-wrap items-center gap-1.5 border-b border-slate-800/70 bg-slate-950/60 px-3 py-2 sm:px-4">
-        <span class="mr-1 text-[11px] uppercase tracking-wider text-slate-500">Quick cmds:</span>
-        <button type="button" data-run="help" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-sky-300 transition hover:border-sky-500/50 hover:bg-sky-500/10">help</button>
-        <button type="button" data-run="about" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-emerald-300 transition hover:border-emerald-500/50 hover:bg-emerald-500/10">about</button>
-        <button type="button" data-run="skills" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-amber-300 transition hover:border-amber-500/50 hover:bg-amber-500/10">skills</button>
-        <button type="button" data-run="projects" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-violet-300 transition hover:border-violet-500/50 hover:bg-violet-500/10">projects</button>
-        <button type="button" data-run="experience" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-cyan-300 transition hover:border-cyan-500/50 hover:bg-cyan-500/10">experience</button>
-        <button type="button" data-run="certs" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-teal-300 transition hover:border-teal-500/50 hover:bg-teal-500/10">certs</button>
-        <button type="button" data-run="resume" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-rose-300 transition hover:border-rose-500/50 hover:bg-rose-500/10">resume</button>
-        <button type="button" data-run="contact" class="quick-cmd rounded-lg border border-slate-800 bg-slate-900 px-2.5 py-1 text-xs text-slate-200 transition hover:border-slate-500 hover:bg-slate-800">contact</button>
-      </div>
-
-      <!-- Scrollable Terminal Output Area -->
-      <div
-        id="terminal-output"
-        class="terminal-scroll flex-1 space-y-4 overflow-y-auto px-4 py-4 text-xs leading-relaxed sm:px-6 sm:py-5 sm:text-sm"
-        aria-live="polite"
-      >
-        <!-- MOTD / Neofetch boot output is rendered here on initialization -->
-      </div>
-
-      <!-- Interactive Prompt Line -->
-      <form
-        id="terminal-form"
-        class="flex items-center gap-2 border-t border-slate-800/90 bg-slate-950/90 px-4 py-3 sm:px-6"
-        autocomplete="off"
-      >
-        <label id="prompt-label" for="terminal-input" class="shrink-0 select-none text-xs font-semibold sm:text-sm">
-          <span class="text-emerald-400">pradeep@schmalkalden</span><span class="text-slate-500">:</span><span id="prompt-cwd" class="text-sky-400">~</span><span class="text-amber-300">$</span>
-        </label>
-
-        <div class="relative flex flex-1 items-center">
-          <input
-            id="terminal-input"
-            type="text"
-            spellcheck="false"
-            autocapitalize="none"
-            autocomplete="off"
-            aria-label="Terminal command input"
-            placeholder="Type 'help', 'ls', 'cat about.txt', or click a command above..."
-            class="w-full bg-transparent text-xs text-slate-100 placeholder-slate-600 focus:outline-none sm:text-sm"
-          />
-          <span class="cursor-blink ml-0.5 hidden h-4 w-2 bg-emerald-400/80 sm:inline-block" aria-hidden="true"></span>
+          <a id="link-hero-github" href="https://github.com/Pradeepaluvala" target="_blank" rel="noopener noreferrer" class="action-link">
+            GitHub
+          </a>
+          <a id="link-hero-linkedin" href="https://www.linkedin.com/in/pradeep-aluvala-943260213/" target="_blank" rel="noopener noreferrer" class="action-link">
+            LinkedIn
+          </a>
         </div>
 
-        <button
-          type="submit"
-          class="shrink-0 rounded-lg border border-emerald-500/40 bg-emerald-500/15 px-3 py-1.5 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25 focus:outline-none focus:ring-2 focus:ring-emerald-400"
-        >
-          Run
-        </button>
-      </form>
-    </main>
+        <p id="cv-feedback" class="cv-note hidden-el" role="status" aria-live="polite"></p>
+      </div>
 
-    <!-- ========================================================= -->
-    <!-- MODE 2: CLASSIC READABLE PORTFOLIO VIEW (RECRUITER FRIENDLY) -->
-    <!-- ========================================================= -->
-    <section
-      id="classic-view"
-      class="font-sans hidden flex-1 rounded-2xl border border-slate-800 bg-slate-900/90 p-5 text-slate-100 shadow-2xl sm:p-8"
-      aria-label="Classic readable portfolio"
-    >
-      <!-- Populated dynamically from the single source-of-truth PORTFOLIO_DATA object -->
+      <aside class="hero-portrait-wrap" aria-label="Profile photograph">
+        <img
+          id="hero-avatar"
+          src="assets/images/avatar.jpeg"
+          alt="Pradeep Aluvala"
+          class="avatar-photo"
+        />
+      </aside>
     </section>
 
-    <!-- Footer Note -->
-    <footer class="mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-[11px] text-slate-500">
-      <span>Edit <code class="text-slate-400">PORTFOLIO_DATA</code> in <code class="text-slate-400">index.html</code> to update details.</span>
-      <span>GitHub Pages: <code class="text-slate-400">https://Pradeepaluvala.github.io</code></span>
-    </footer>
-  </div>
+    <section id="about" class="section-block" aria-labelledby="about-heading">
+      <h2 id="about-heading" class="cmd-heading">
+        <span class="cmd-prefix">$</span> whoami — About
+      </h2>
+      <div id="about-content" class="prose-block"></div>
+    </section>
 
-  <script>
-    /**
-     * =========================================================================
-     * 1. CUSTOMIZABLE PORTFOLIO DATA (Single Source of Truth)
-     * Pre-populated with Pradeep Aluvala's resume details for DevOps, Cloud,
-     * Networking, and Linux working student roles starting January 2027.
-     * =========================================================================
-     */
-    const PORTFOLIO_DATA = {
-      profile: {
-        username: 'pradeep',
-        hostname: 'schmalkalden',
-        fullName: 'Pradeep Aluvala',
-        roleTarget: 'Working Student (Werkstudent) — DevOps, Cloud, Networking & Linux (Available Jan 2027)',
-        degree: 'M.Sc. Applied Computer Science (Oct 2026 – Present) • B.Tech IT Honors in Data Science (2020–2024, CGPA: 8.78/10)',
-        university: 'Hochschule Schmalkalden (M.Sc.) & Anurag University (B.Tech)',
-        location: 'Schmalkalden, Germany',
-        availability: 'Available starting January 2027 (Working Student — DevOps, Cloud, Networking & Linux)',
-        phone: '+49 15511065066',
-        email: 'aluvalapradeep9@gmail.com',
-        github: 'https://github.com/Pradeepaluvala',
-        linkedin: 'https://linkedin.com/in/pradeep-aluvala-943260213',
-        languages: 'English (Fluent), German (A2 actively learning)',
-        resumeFileName: 'Pradeep_Aluvala_CV_DevOps_Linux.pdf',
-        summary:
-          'M.Sc. Applied Computer Science student in Schmalkalden, Germany with 2+ years of professional experience in production infrastructure, observability, automation, and incident troubleshooting at CtrlS Datacenters. Experienced with Python, Bash, SQL, Docker, Kubernetes, CI/CD, Ansible, Terraform, Zabbix/Prometheus monitoring, and root-cause analysis across Linux and Windows environments.',
-      },
+    <section id="education" class="section-block" aria-labelledby="education-heading">
+      <h2 id="education-heading" class="cmd-heading">
+        <span class="cmd-prefix">$</span> cat education.txt
+      </h2>
+      <div id="education-list" class="timeline-list"></div>
+    </section>
 
-      neofetch: {
-        os: 'RHEL / Rocky Linux / Ubuntu LTS + Windows Server',
-        kernel: '6.x-prod-infra-x86_64',
-        shell: 'bash + zsh automation & Python/Ansible',
-        focus: 'Linux, DevOps, Cloud, Networking & Observability',
-        stack: 'Docker, Kubernetes, GitHub Actions, Jenkins, Terraform, Zabbix, Prometheus',
-        availability: 'Working Student starting January 2027 (Schmalkalden, Germany)',
-      },
+    <section id="experience" class="section-block" aria-labelledby="experience-heading">
+      <h2 id="experience-heading" class="cmd-heading">
+        <span class="cmd-prefix">$</span> cat experience.txt
+      </h2>
+      <div id="experience-timeline" class="career-track"></div>
+    </section>
 
-      skills: {
-        'programming-and-data.txt': [
-          'Python, Bash, SQL, MySQL, MariaDB',
-          'Data Preprocessing, Data Analysis, pipeline validation & operational scripting',
-        ],
-        'cicd-and-containers.txt': [
-          'Git, GitHub Actions, Jenkins, Docker, Kubernetes',
-          'Ansible automation & Terraform infrastructure provisioning',
-        ],
-        'monitoring-cloud-os.txt': [
-          'Zabbix, Prometheus, Grafana, Log Telemetry, Root Cause Analysis, ITIL',
-          'AWS, Azure, RHEL, Ubuntu, Rocky Linux, Windows Server',
-        ],
-      },
+    <section id="projects" class="section-block" aria-labelledby="projects-heading">
+      <h2 id="projects-heading" class="cmd-heading">
+        <span class="cmd-prefix">$</span> ls projects/
+      </h2>
+      <div id="projects-list" class="project-grid"></div>
 
-      projects: [
-        {
-          id: 'zabbix-upgrade',
-          file: 'enterprise-zabbix-upgrade.md',
-          title: 'Enterprise Zabbix Infrastructure Upgrade (6.0 to 7.0)',
-          stack: ['Zabbix 6.0 -> 7.0', 'Rocky Linux', 'MariaDB', 'Monitoring & Alerting'],
-          problem:
-            'Upgrading enterprise monitoring infrastructure required avoiding telemetry blind spots, resolving network agent latency, and handling database schema migrations safely.',
-          solution:
-            'Upgraded monitoring infrastructure from Zabbix 6.0 to 7.0 on Rocky Linux and MariaDB, addressing network agent latency, executing database schema migrations, and tuning automated notification routing.',
-          outcome:
-            'Modernized observability operations while maintaining reliable alerting and agent communication across monitored infrastructure.',
-          repoUrl: 'https://github.com/Pradeepaluvala',
-        },
-        {
-          id: 'fraud-detection-pipelines',
-          file: 'fraud-detection-pipelines.md',
-          title: 'End-to-End Data Science & Fraud Detection Pipelines',
-          stack: ['Python', 'SQL', 'Feature Engineering', 'Model Evaluation'],
-          problem:
-            'Raw transactional datasets needed structured preprocessing, feature engineering, validation, and evaluation to support reliable fraud detection and predictive analytics.',
-          solution:
-            'Developed end-to-end machine learning pipelines in Python for Credit Card Fraud Detection and Predictive Analytics, covering feature engineering, data preprocessing, model evaluation, and SQL dataset validation.',
-          outcome:
-            'Established repeatable preprocessing and validation steps for predictive and anomaly-detection workflows.',
-          repoUrl: 'https://github.com/Pradeepaluvala',
-        },
-      ],
+      <div class="upcoming-wrap">
+        <h3 class="sub-cmd-heading">
+          <span class="cmd-prefix">#</span> Upcoming Labs
+        </h3>
+        <div id="upcoming-projects-list" class="upcoming-list"></div>
+      </div>
+    </section>
 
-      experience: [
-        {
-          period: 'Jul. 2026 – Sep. 2026',
-          role: 'Engineer FCRT Reliability, Monitoring & Automation',
-          org: 'CtrlS Datacenters Ltd. — Hyderabad, India',
-          highlights: [
-            'Investigated 40+ monthly production incidents across Linux/Windows infrastructure using system logs, performance metrics, and service dependencies, reducing MTTR by 25%.',
-            'Engineered 15+ automated Python, Bash, and Ansible scripts for operational data collection, log management, and diagnostic workflows, cutting manual inspection overhead by 35%.',
-            'Coordinated cross-functional incident response across database, network, and application teams while authoring detailed post-incident reviews (PIR) and standard operational runbooks.',
-          ],
-        },
-        {
-          period: 'Jun. 2024 – Jun. 2026',
-          role: 'Associate Engineer Production Infrastructure & Operations',
-          org: 'CtrlS Datacenters Ltd. — Hyderabad, India',
-          highlights: [
-            'Maintained enterprise Zabbix observability infrastructure monitoring 200+ servers; optimized alert thresholds and log validation workflows to ensure 99.9% platform availability.',
-            'Administered enterprise RHEL, Rocky Linux, Ubuntu, and Windows Server systems, resolving disk I/O bottlenecks, memory leaks, and network socket contention under high load.',
-            'Deployed Docker containers and configured automated deployment pipelines using Git, GitHub Actions, and Jenkins; built Terraform templates for cloud provisioning in AWS and Azure.',
-          ],
-        },
-        {
-          period: 'Feb. 2024 – May 2024',
-          role: 'Managed Services Intern — Systems & Monitoring',
-          org: 'CtrlS / Cloud4C — Hyderabad, India',
-          highlights: [
-            'Executed daily health checks, system log validation, and first-level troubleshooting across 50+ Linux/Windows servers following ITIL-aligned service management procedures.',
-          ],
-        },
-      ],
+    <section id="skills" class="section-block" aria-labelledby="skills-heading">
+      <h2 id="skills-heading" class="cmd-heading">
+        <span class="cmd-prefix">$</span> cat skills.txt
+      </h2>
+      <div id="skills-list" class="skills-grid"></div>
+    </section>
 
-      certifications: [
-        {
-          category: 'Cloud & Infrastructure',
-          items: ['AWS Academy Cloud Foundations'],
-        },
-        {
-          category: 'Programming & Data',
-          items: [
-            'Cisco Programming Essentials in Python',
-            'Oracle Academy Database Programming with SQL',
-          ],
-        },
-        {
-          category: 'Networking & Security',
-          items: [
-            'Cisco CCNA: Intro to Networks',
-            'EC-Council Network Defense Essentials',
-            'Cisco Cybersecurity Essentials',
-          ],
-        },
-      ],
-    };
-
-    /**
-     * =========================================================================
-     * 2. VIRTUAL FILESYSTEM DEFINITION
-     * Supports navigation (`cd`, `pwd`, `ls`) and inspection (`cat`).
-     * =========================================================================
-     */
-    const VFS = {
-      '/home/pradeep': {
-        type: 'dir',
-        children: {
-          'about.txt': {
-            type: 'file',
-            content: () => [
-              `Name         : ${PORTFOLIO_DATA.profile.fullName}`,
-              `Target Roles : ${PORTFOLIO_DATA.profile.roleTarget}`,
-              `Education    : ${PORTFOLIO_DATA.profile.degree}`,
-              `Universities : ${PORTFOLIO_DATA.profile.university}`,
-              `Location     : ${PORTFOLIO_DATA.profile.location}`,
-              `Availability : ${PORTFOLIO_DATA.profile.availability}`,
-              `Languages    : ${PORTFOLIO_DATA.profile.languages}`,
-              '',
-              PORTFOLIO_DATA.profile.summary,
-            ].join('\n'),
-          },
-          'resume.txt': {
-            type: 'file',
-            content: () => [
-              `RESUME SUMMARY — ${PORTFOLIO_DATA.profile.fullName.toUpperCase()}`,
-              '------------------------------------------------------------',
-              `Location     : ${PORTFOLIO_DATA.profile.location}`,
-              `Email        : ${PORTFOLIO_DATA.profile.email} | Mobile: ${PORTFOLIO_DATA.profile.phone}`,
-              `LinkedIn     : ${PORTFOLIO_DATA.profile.linkedin}`,
-              `GitHub       : ${PORTFOLIO_DATA.profile.github}`,
-              `Availability : ${PORTFOLIO_DATA.profile.availability}`,
-              `Languages    : ${PORTFOLIO_DATA.profile.languages}`,
-              '',
-              'Education:',
-              '  • M.Sc. Applied Computer Science, Hochschule Schmalkalden (Oct. 2026 – Present)',
-              '  • B.Tech IT Honors in Data Science, Anurag University (2020–2024, CGPA: 8.78/10)',
-              '',
-              'Experience Highlights (CtrlS Datacenters Ltd.):',
-              '  • Engineer FCRT Reliability, Monitoring & Automation (Jul. 2026 – Sep. 2026): 40+ monthly incidents, -25% MTTR, 15+ Python/Bash/Ansible scripts (-35% manual overhead), PIRs & runbooks',
-              '  • Associate Engineer Production Infrastructure & Operations (Jun. 2024 – Jun. 2026): 200+ servers on Zabbix (99.9% availability), RHEL/Rocky/Ubuntu/Windows Server, Docker, GitHub Actions/Jenkins, AWS/Azure Terraform',
-              '  • Managed Services Intern — Systems & Monitoring at CtrlS / Cloud4C (Feb. 2024 – May 2024): 50+ servers, ITIL health checks & log validation',
-              '',
-              `Tip: Run 'resume' to download a text CV draft or 'certs' to view certifications.`,
-            ].join('\n'),
-          },
-          'certs.txt': {
-            type: 'file',
-            content: () =>
-              PORTFOLIO_DATA.certifications
-                .map((group) => [`[${group.category}]`, ...group.items.map((c) => `  • ${c}`)].join('\n'))
-                .join('\n\n'),
-          },
-          skills: {
-            type: 'dir',
-            children: Object.fromEntries(
-              Object.entries(PORTFOLIO_DATA.skills).map(([filename, items]) => [
-                filename,
-                {
-                  type: 'file',
-                  content: () => items.map((line) => `• ${line}`).join('\n'),
-                },
-              ])
-            ),
-          },
-          projects: {
-            type: 'dir',
-            children: Object.fromEntries(
-              PORTFOLIO_DATA.projects.map((proj) => [
-                proj.file,
-                {
-                  type: 'file',
-                  content: () => [
-                    `# ${proj.title}`,
-                    `Stack    : ${proj.stack.join(', ')}`,
-                    `Repo     : ${proj.repoUrl}`,
-                    '',
-                    `Problem  : ${proj.problem}`,
-                    `Solution : ${proj.solution}`,
-                    `Outcome  : ${proj.outcome}`,
-                  ].join('\n'),
-                },
-              ])
-            ),
-          },
-        },
-      },
-    };
-
-    /**
-     * =========================================================================
-     * 3. TERMINAL STATE & DOM REFERENCES
-     * =========================================================================
-     */
-    const state = {
-      cwd: '/home/pradeep', // Canonical path; '/home/pradeep' displays as '~'
-      history: [],
-      historyIndex: -1,
-      viewMode: 'terminal', // 'terminal' | 'classic'
-    };
-
-    const outputEl = document.getElementById('terminal-output');
-    const formEl = document.getElementById('terminal-form');
-    const inputEl = document.getElementById('terminal-input');
-    const promptCwdEl = document.getElementById('prompt-cwd');
-    const windowTitlePathEl = document.getElementById('window-title-path');
-    const classicViewEl = document.getElementById('classic-view');
-    const terminalViewEl = document.getElementById('terminal-view');
-    const btnTerminalMode = document.getElementById('btn-terminal-mode');
-    const btnClassicMode = document.getElementById('btn-classic-mode');
-    const btnClearTerminal = document.getElementById('btn-clear-terminal');
-    const toastEl = document.getElementById('status-toast');
-
-    let toastTimer = null;
-
-    /**
-     * Displays a non-blocking notification toast in the bottom-right corner.
-     */
-    function showToast(message) {
-      try {
-        toastEl.textContent = message;
-        toastEl.classList.remove('hidden');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => {
-          toastEl.classList.add('hidden');
-        }, 2800);
-      } catch (err) {
-        console.error('Toast error:', err);
-      }
-    }
-
-    /**
-     * Escapes HTML special characters to prevent accidental markup injection.
-     */
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-    }
-
-    /**
-     * Formats internal path '/home/pradeep/...' into '~' or '~/...'.
-     */
-    function formatDisplayPath(absPath) {
-      if (absPath === '/home/pradeep') return '~';
-      if (absPath.startsWith('/home/pradeep/')) {
-        return '~' + absPath.slice('/home/pradeep'.length);
-      }
-      return absPath;
-    }
-
-    /**
-     * Updates prompt and window title when current working directory changes.
-     */
-    function syncPromptPath() {
-      const displayPath = formatDisplayPath(state.cwd);
-      promptCwdEl.textContent = displayPath;
-      windowTitlePathEl.textContent = `${PORTFOLIO_DATA.profile.username}@${PORTFOLIO_DATA.profile.hostname}: ${displayPath}`;
-    }
-
-    /**
-     * Resolves a relative or '~'-prefixed path against state.cwd into '/home/pradeep/...'.
-     */
-    function resolvePath(targetArg) {
-      if (!targetArg || targetArg === '~') return '/home/pradeep';
-      let raw = targetArg.trim();
-      if (raw.startsWith('~/')) {
-        raw = '/home/pradeep/' + raw.slice(2);
-      } else if (!raw.startsWith('/')) {
-        raw = state.cwd === '/' ? `/${raw}` : `${state.cwd}/${raw}`;
-      }
-
-      const parts = raw.split('/').filter(Boolean);
-      const stack = [];
-      for (const part of parts) {
-        if (part === '.') continue;
-        if (part === '..') {
-          stack.pop();
-        } else {
-          stack.push(part);
-        }
-      }
-      const normalized = '/' + stack.join('/');
-      if (!normalized.startsWith('/home/pradeep')) {
-        return '/home/pradeep';
-      }
-      return normalized || '/home/pradeep';
-    }
-
-    /**
-     * Looks up a node ('dir' | 'file' | null) in the virtual filesystem.
-     */
-    function getVfsNode(absPath) {
-      if (absPath === '/home/pradeep') return VFS['/home/pradeep'];
-      const rel = absPath.replace(/^\/home\/pradeep\/?/, '');
-      if (!rel) return VFS['/home/pradeep'];
-
-      const segments = rel.split('/').filter(Boolean);
-      let current = VFS['/home/pradeep'];
-      for (const seg of segments) {
-        if (!current || current.type !== 'dir' || !current.children || !current.children[seg]) {
-          return null;
-        }
-        current = current.children[seg];
-      }
-      return current;
-    }
-
-    /**
-     * Appends an HTML block to the terminal output and scrolls smoothly to bottom.
-     */
-    function appendOutput(htmlContent, includePromptEcho = null) {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'line-enter space-y-1.5';
-
-      let echoHtml = '';
-      if (includePromptEcho !== null) {
-        const displayPath = escapeHtml(formatDisplayPath(state.cwd));
-        echoHtml = `
-          <div class="flex flex-wrap items-center gap-1.5 text-slate-300">
-            <span class="font-semibold text-emerald-400">${escapeHtml(PORTFOLIO_DATA.profile.username)}@${escapeHtml(PORTFOLIO_DATA.profile.hostname)}</span>
-            <span class="text-slate-500">:</span>
-            <span class="font-semibold text-sky-400">${displayPath}</span>
-            <span class="text-amber-300">$</span>
-            <span class="text-white">${escapeHtml(includePromptEcho)}</span>
-          </div>
-        `;
-      }
-
-      wrapper.innerHTML = `${echoHtml}<div class="text-slate-200">${htmlContent}</div>`;
-      outputEl.appendChild(wrapper);
-      outputEl.scrollTop = outputEl.scrollHeight;
-    }
-
-    /**
-     * =========================================================================
-     * 4. WELCOME MOTD + NEOFETCH RENDERER
-     * =========================================================================
-     */
-    function renderWelcomeMotd() {
-      const p = PORTFOLIO_DATA.profile;
-      const n = PORTFOLIO_DATA.neofetch;
-
-      const penguinArt = [
-        '       .--.       ',
-        '      |o_o |      ',
-        '      |:_/ |      ',
-        '     //   \\ \\     ',
-        '    (|     | )    ',
-        "   /'\\_   _/`\\    ",
-        '   \\___)=(___/    ',
-      ].join('\n');
-
-      const motdHtml = `
-        <div class="rounded-xl border border-slate-800/90 bg-slate-900/65 p-4">
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
-            <div>
-              <span class="text-emerald-400 font-semibold">MOTD:</span>
-              <span class="text-slate-200"> <strong>${escapeHtml(p.fullName)}</strong> — ${escapeHtml(p.location)}</span>
-            </div>
-            <span class="rounded-md bg-emerald-500/15 px-2 py-0.5 text-[11px] font-medium text-emerald-300 border border-emerald-500/30">
-              ${escapeHtml(p.availability)}
-            </span>
-          </div>
-
-          <div class="grid grid-cols-1 gap-4 md:grid-cols-12 md:items-center">
-            <!-- Tux ASCII Art + Candidate Badge -->
-            <div class="md:col-span-4 flex flex-col items-start justify-center rounded-lg bg-slate-950/70 p-3 border border-slate-800/70">
-              <pre class="text-xs leading-tight text-sky-400 select-none">${escapeHtml(penguinArt)}</pre>
-              <p class="mt-2 text-xs font-semibold text-emerald-300">${escapeHtml(p.fullName)}</p>
-              <p class="text-[11px] text-slate-400">M.Sc. Applied CS • Hochschule Schmalkalden</p>
-            </div>
-
-            <!-- Neofetch-style System & Candidate Summary -->
-            <div class="md:col-span-8 space-y-1 text-xs sm:text-[13px]">
-              <div><span class="text-sky-400 font-semibold">Roles</span><span class="text-slate-500"> ........ </span><span class="text-slate-100">DevOps, Cloud, Networking &amp; Linux (Working Student)</span></div>
-              <div><span class="text-sky-400 font-semibold">OS / Env</span><span class="text-slate-500"> ..... </span><span class="text-slate-300">${escapeHtml(n.os)}</span></div>
-              <div><span class="text-sky-400 font-semibold">Kernel</span><span class="text-slate-500"> ....... </span><span class="text-slate-300">${escapeHtml(n.kernel)}</span></div>
-              <div><span class="text-sky-400 font-semibold">Automation</span><span class="text-slate-500"> ... </span><span class="text-slate-300">${escapeHtml(n.shell)}</span></div>
-              <div><span class="text-sky-400 font-semibold">Focus</span><span class="text-slate-500"> ........ </span><span class="text-emerald-300">${escapeHtml(n.focus)}</span></div>
-              <div><span class="text-sky-400 font-semibold">Tools</span><span class="text-slate-500"> ........ </span><span class="text-amber-300">${escapeHtml(n.stack)}</span></div>
-              <div><span class="text-sky-400 font-semibold">Languages</span><span class="text-slate-500"> .... </span><span class="text-slate-300">${escapeHtml(p.languages)}</span></div>
-            </div>
-          </div>
-
-          <p class="mt-3 text-xs text-slate-400">
-            Try <button type="button" data-run="help" class="quick-cmd underline decoration-sky-500/60 text-sky-300 hover:text-sky-200">help</button>,
-            <button type="button" data-run="about" class="quick-cmd underline decoration-emerald-500/60 text-emerald-300 hover:text-emerald-200">about</button>,
-            <button type="button" data-run="experience" class="quick-cmd underline decoration-cyan-500/60 text-cyan-300 hover:text-cyan-200">experience</button>,
-            <button type="button" data-run="projects" class="quick-cmd underline decoration-violet-500/60 text-violet-300 hover:text-violet-200">projects</button>,
-            <button type="button" data-run="certs" class="quick-cmd underline decoration-teal-500/60 text-teal-300 hover:text-teal-200">certs</button>, or
-            <button type="button" data-run="resume" class="quick-cmd underline decoration-rose-500/60 text-rose-300 hover:text-rose-200">resume</button>.
-          </p>
+    <section id="credentials" class="section-block" aria-labelledby="credentials-heading">
+      <div class="two-col">
+        <div>
+          <h2 id="credentials-heading" class="cmd-heading">
+            <span class="cmd-prefix">$</span> ls certifications/
+          </h2>
+          <ul id="certifications-list" class="record-list"></ul>
         </div>
-      `;
 
-      appendOutput(motdHtml, null);
-    }
-
-    /**
-     * =========================================================================
-     * 5. COMMAND HANDLERS
-     * =========================================================================
-     */
-    const AVAILABLE_COMMANDS = [
-      'help',
-      'about',
-      'skills',
-      'projects',
-      'experience',
-      'certs',
-      'resume',
-      'contact',
-      'ls',
-      'cd',
-      'pwd',
-      'cat',
-      'neofetch',
-      'clear',
-    ];
-
-    function cmdHelp() {
-      const rows = [
-        ['help', 'Show this command reference'],
-        ['about', 'Display profile, education, location & Jan 2027 availability'],
-        ['skills', 'Inspect programming/data, CI/CD/containers & monitoring/cloud/OS skills'],
-        ['projects', 'List Zabbix 6.0->7.0 upgrade & data/fraud detection pipelines'],
-        ['experience', 'View CtrlS Datacenters & CtrlS / Cloud4C roles'],
-        ['certs', 'View cloud, programming, database, networking & security certs'],
-        ['resume', 'Generate & download a sample CV summary file'],
-        ['contact', 'Show email, phone, LinkedIn, and GitHub with quick copy'],
-        ['ls [dir]', 'List files and directories in current or target path'],
-        ['cd [dir]', 'Change directory (~, .., skills, projects)'],
-        ['pwd', 'Print current working directory'],
-        ['cat <file>', 'Read a file from the virtual filesystem (e.g., cat about.txt)'],
-        ['neofetch', 'Re-print the system & candidate summary'],
-        ['clear', 'Clear terminal output history (also Ctrl+L)'],
-      ];
-
-      const html = `
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-3.5">
-          <p class="mb-2 text-xs font-semibold uppercase tracking-wider text-sky-400">Available Commands</p>
-          <div class="grid grid-cols-1 gap-1.5 sm:grid-cols-2">
-            ${rows
-              .map(
-                ([cmd, desc]) => `
-              <div class="flex items-start gap-2 rounded-lg bg-slate-950/60 px-2.5 py-1.5 text-xs">
-                <button type="button" data-run="${escapeHtml(cmd.split(' ')[0])}" class="quick-cmd shrink-0 font-semibold text-emerald-300 hover:underline text-left">
-                  ${escapeHtml(cmd)}
-                </button>
-                <span class="text-slate-400">— ${escapeHtml(desc)}</span>
-              </div>
-            `
-              )
-              .join('')}
-          </div>
+        <div>
+          <h2 id="journal-heading" class="cmd-heading">
+            <span class="cmd-prefix">$</span> tail journal.log
+          </h2>
+          <ul id="journal-list" class="record-list"></ul>
         </div>
-      `;
-      appendOutput(html);
-    }
+      </div>
+    </section>
 
-    function cmdAbout() {
-      const p = PORTFOLIO_DATA.profile;
-      const html = `
-        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-sm font-bold text-emerald-300 sm:text-base">${escapeHtml(p.fullName)}</h2>
-            <span class="rounded-md bg-emerald-500/15 px-2.5 py-0.5 text-xs text-emerald-300 border border-emerald-500/30">
-              ${escapeHtml(p.availability)}
-            </span>
-          </div>
-          <p class="text-xs font-medium text-amber-300">${escapeHtml(p.roleTarget)}</p>
-          <p class="text-xs leading-relaxed text-slate-300 sm:text-sm">${escapeHtml(p.summary)}</p>
-          <div class="grid grid-cols-1 gap-2 pt-2 text-xs text-slate-400 sm:grid-cols-2 border-t border-slate-800/80">
-            <div class="sm:col-span-2"><strong class="text-slate-200">Education:</strong> ${escapeHtml(p.degree)}</div>
-            <div><strong class="text-slate-200">Institutions:</strong> ${escapeHtml(p.university)}</div>
-            <div><strong class="text-slate-200">Location:</strong> ${escapeHtml(p.location)}</div>
-            <div class="sm:col-span-2"><strong class="text-slate-200">Languages:</strong> ${escapeHtml(p.languages)}</div>
-          </div>
+    <section id="contact" class="section-block" aria-labelledby="contact-heading">
+      <h2 id="contact-heading" class="cmd-heading">
+        <span class="cmd-prefix">$</span> contact --help
+      </h2>
+      <div id="contact-panel" class="contact-strip"></div>
+    </section>
+  </main>
+
+  <!-- Native <dialog> provides built-in backdrop/top-layer behavior and Escape handling -->
+  <dialog id="terminal-dialog" class="terminal-dialog" aria-labelledby="terminal-title">
+    <div class="terminal-shell">
+      <div class="terminal-bar">
+        <span id="terminal-title" class="mono">pradeep@sre:~</span>
+        <div class="terminal-bar-actions">
+          <button type="button" id="btn-term-clear" class="btn btn-sm">clear</button>
+          <button type="button" id="btn-term-exit" class="btn btn-sm">exit</button>
         </div>
-      `;
-      appendOutput(html);
-    }
+      </div>
 
-    function cmdSkills() {
-      const sections = Object.entries(PORTFOLIO_DATA.skills);
-      const html = `
-        <div class="grid grid-cols-1 gap-3 lg:grid-cols-3">
-          ${sections
-            .map(([file, list], idx) => {
-              const colors = ['text-emerald-300', 'text-sky-300', 'text-amber-300'];
-              const colorClass = colors[idx % colors.length];
-              return `
-                <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-3.5">
-                  <div class="mb-2 flex items-center justify-between border-b border-slate-800 pb-1.5">
-                    <span class="text-xs font-bold ${colorClass}">${escapeHtml(file)}</span>
-                    <button type="button" data-run="cat skills/${escapeHtml(file)}" class="quick-cmd text-[11px] text-slate-400 hover:text-sky-300">
-                      cat
-                    </button>
-                  </div>
-                  <ul class="space-y-1.5 text-xs text-slate-300">
-                    ${list.map((item) => `<li class="flex items-start gap-2"><span class="text-slate-500">▸</span><span>${escapeHtml(item)}</span></li>`).join('')}
-                  </ul>
-                </div>
-              `;
-            })
-            .join('')}
-        </div>
-      `;
-      appendOutput(html);
-    }
+      <div id="term-shortcuts" class="terminal-shortcuts" aria-label="Quick commands"></div>
+      <div id="term-output" class="terminal-output" aria-live="polite"></div>
 
-    function cmdProjects() {
-      const html = `
-        <div class="space-y-3">
-          ${PORTFOLIO_DATA.projects
-            .map(
-              (proj) => `
-            <article class="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <h3 class="text-sm font-bold text-violet-300">${escapeHtml(proj.title)}</h3>
-                <span class="text-[11px] text-slate-400">projects/${escapeHtml(proj.file)}</span>
-              </div>
-              <div class="mt-2 flex flex-wrap gap-1.5">
-                ${proj.stack
-                  .map(
-                    (tag) =>
-                      `<span class="rounded-md border border-slate-700/80 bg-slate-950/80 px-2 py-0.5 text-[11px] text-sky-300">${escapeHtml(tag)}</span>`
-                  )
-                  .join('')}
-              </div>
-              <dl class="mt-3 space-y-1.5 text-xs text-slate-300">
-                <div><dt class="inline font-semibold text-slate-100">Context: </dt><dd class="inline text-slate-300">${escapeHtml(proj.problem)}</dd></div>
-                <div><dt class="inline font-semibold text-slate-100">Implementation: </dt><dd class="inline text-slate-300">${escapeHtml(proj.solution)}</dd></div>
-                <div><dt class="inline font-semibold text-emerald-300">Impact: </dt><dd class="inline text-slate-300">${escapeHtml(proj.outcome)}</dd></div>
-              </dl>
-              <div class="mt-2.5 flex flex-wrap items-center gap-3 text-xs">
-                <a href="${escapeHtml(proj.repoUrl)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline hover:text-sky-300">
-                  GitHub Profile ↗
-                </a>
-                <button type="button" data-run="cat projects/${escapeHtml(proj.file)}" class="quick-cmd text-slate-400 hover:text-emerald-300">
-                  [cat file]
-                </button>
-              </div>
-            </article>
-          `
-            )
-            .join('')}
-        </div>
-      `;
-      appendOutput(html);
-    }
+      <form id="term-form" class="terminal-form" autocomplete="off">
+        <label id="term-prompt" for="term-input" class="terminal-prompt"></label>
+        <input
+          id="term-input"
+          type="text"
+          spellcheck="false"
+          autocapitalize="none"
+          placeholder="Type 'help', 'ls', 'cat about.txt', or 'curl -fLO https://pradeepaluvala.github.io/resume.pdf'"
+        />
+        <button type="submit" class="btn btn-sm btn-primary">Run</button>
+      </form>
+    </div>
+  </dialog>
 
-    function cmdExperience() {
-      const html = `
-        <div class="space-y-3">
-          ${PORTFOLIO_DATA.experience
-            .map(
-              (exp) => `
-            <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-4">
-              <div class="flex flex-wrap items-baseline justify-between gap-2">
-                <div>
-                  <h3 class="text-sm font-bold text-cyan-300">${escapeHtml(exp.role)}</h3>
-                  <p class="text-xs text-slate-400">${escapeHtml(exp.org)}</p>
-                </div>
-                <span class="rounded-md bg-slate-800 px-2.5 py-0.5 text-[11px] font-medium text-amber-300">
-                  ${escapeHtml(exp.period)}
-                </span>
-              </div>
-              <ul class="mt-2.5 space-y-1.5 text-xs text-slate-300">
-                ${exp.highlights.map((h) => `<li class="flex items-start gap-2"><span class="text-emerald-400">•</span><span>${escapeHtml(h)}</span></li>`).join('')}
-              </ul>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-      `;
-      appendOutput(html);
-    }
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-text"></p>
+      <p class="mono footer-url">https://pradeepaluvala.github.io</p>
+    </div>
+  </footer>
 
-    function cmdCerts() {
-      const html = `
-        <div class="grid grid-cols-1 gap-3 md:grid-cols-3">
-          ${PORTFOLIO_DATA.certifications
-            .map(
-              (group) => `
-            <div class="rounded-xl border border-teal-500/25 bg-slate-900/75 p-3.5">
-              <h3 class="mb-2 border-b border-slate-800 pb-1.5 text-xs font-bold text-teal-300">${escapeHtml(group.category)}</h3>
-              <ul class="space-y-1.5 text-xs text-slate-200">
-                ${group.items.map((c) => `<li class="flex items-start gap-2"><span class="text-teal-400">✓</span><span>${escapeHtml(c)}</span></li>`).join('')}
-              </ul>
-            </div>
-          `
-            )
-            .join('')}
-        </div>
-      `;
-      appendOutput(html);
-    }
-
-    /**
-     * Generates a downloadable text CV draft populated with Pradeep's resume details.
-     */
-    function triggerSampleResumeDownload() {
-      try {
-        const p = PORTFOLIO_DATA.profile;
-        const lines = [
-          `${p.fullName.toUpperCase()}`,
-          `${p.roleTarget}`,
-          `${p.location} | Email: ${p.email} | Mobile: ${p.phone}`,
-          `LinkedIn: ${p.linkedin} | GitHub: ${p.github}`,
-          `Languages: ${p.languages}`,
-          '',
-          'PROFILE',
-          p.summary,
-          '',
-          'EDUCATION',
-          `  - ${p.degree}`,
-          `  - Institutions: ${p.university}`,
-          '',
-          'EXPERIENCE',
-          ...PORTFOLIO_DATA.experience.flatMap((e) => [
-            `  ${e.role} | ${e.org} (${e.period})`,
-            ...e.highlights.map((h) => `    * ${h}`),
-          ]),
-          '',
-          'SKILLS',
-          ...Object.entries(PORTFOLIO_DATA.skills).flatMap(([group, items]) => [
-            `  [${group}]`,
-            ...items.map((i) => `    - ${i}`),
-          ]),
-          '',
-          'PROJECTS',
-          ...PORTFOLIO_DATA.projects.flatMap((pr) => [
-            `  * ${pr.title} (${pr.stack.join(', ')})`,
-            `    Context: ${pr.problem}`,
-            `    Implementation: ${pr.solution}`,
-            `    Impact: ${pr.outcome}`,
-          ]),
-          '',
-          'CERTIFICATIONS',
-          ...PORTFOLIO_DATA.certifications.flatMap((g) => [
-            `  [${g.category}]`,
-            ...g.items.map((c) => `    - ${c}`),
-          ]),
-        ].join('\n');
-
-        const blob = new Blob([lines], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = p.resumeFileName.replace(/\.pdf$/i, '_Summary.txt');
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-        URL.revokeObjectURL(url);
-        showToast(`Downloaded ${a.download}`);
-      } catch (err) {
-        console.error('Download error:', err);
-        showToast('Could not trigger file download in this browser context.');
-      }
-    }
-
-    function cmdResume() {
-      const p = PORTFOLIO_DATA.profile;
-      const html = `
-        <div class="rounded-xl border border-rose-500/30 bg-slate-900/80 p-4 space-y-2.5">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-sm font-bold text-rose-300">CV / Resume — ${escapeHtml(p.fullName)}</span>
-            <span class="text-xs text-slate-400">${escapeHtml(p.resumeFileName)}</span>
-          </div>
-          <p class="text-xs text-slate-300">
-            Download a formatted text summary below or inspect <code class="text-sky-300">resume.txt</code> directly in the terminal.
-          </p>
-          <div class="flex flex-wrap items-center gap-2 pt-1">
-            <button
-              id="btn-download-sample-cv"
-              type="button"
-              class="rounded-lg border border-rose-400/50 bg-rose-500/20 px-3 py-1.5 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/30"
-            >
-              ⬇ Download CV Summary (.txt)
-            </button>
-            <button type="button" data-run="cat resume.txt" class="quick-cmd rounded-lg border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs text-slate-200 hover:bg-slate-700">
-              Preview resume.txt
-            </button>
-          </div>
-        </div>
-      `;
-      appendOutput(html);
-
-      const dlBtn = outputEl.querySelector('#btn-download-sample-cv:last-of-type');
-      if (dlBtn) {
-        dlBtn.addEventListener('click', triggerSampleResumeDownload);
-      }
-    }
-
-    function copyTextToClipboard(text, label) {
-      try {
-        const tempInput = document.createElement('textarea');
-        tempInput.value = text;
-        tempInput.setAttribute('readonly', '');
-        tempInput.style.position = 'absolute';
-        tempInput.style.left = '-9999px';
-        document.body.appendChild(tempInput);
-        tempInput.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(tempInput);
-        showToast(ok ? `Copied ${label}: ${text}` : `${label}: ${text}`);
-      } catch (err) {
-        console.error('Clipboard copy failed:', err);
-        showToast(`${label}: ${text}`);
-      }
-    }
-
-    function cmdContact() {
-      const p = PORTFOLIO_DATA.profile;
-      const html = `
-        <div class="rounded-xl border border-slate-800 bg-slate-900/75 p-4 space-y-2.5 text-xs">
-          <p class="font-bold text-emerald-300 text-sm">Contact &amp; Links — ${escapeHtml(p.fullName)}</p>
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-950/70 px-3 py-2">
-            <div><span class="text-slate-400">Email:</span> <span class="text-sky-300">${escapeHtml(p.email)}</span></div>
-            <button
-              type="button"
-              data-copy-val="${escapeHtml(p.email)}"
-              data-copy-label="Email"
-              class="copy-btn rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:border-sky-400"
-            >
-              Copy
-            </button>
-          </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-950/70 px-3 py-2">
-            <div><span class="text-slate-400">Mobile:</span> <span class="text-amber-300">${escapeHtml(p.phone)}</span></div>
-            <button
-              type="button"
-              data-copy-val="${escapeHtml(p.phone)}"
-              data-copy-label="Mobile"
-              class="copy-btn rounded border border-slate-700 bg-slate-800 px-2 py-1 text-[11px] text-slate-200 hover:border-sky-400"
-            >
-              Copy
-            </button>
-          </div>
-          <div class="flex flex-wrap items-center gap-4 pt-1">
-            <a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="text-sky-400 underline hover:text-sky-300">
-              GitHub (${escapeHtml(p.github)}) ↗
-            </a>
-            <a href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline hover:text-emerald-300">
-              LinkedIn ↗
-            </a>
-          </div>
-        </div>
-      `;
-      appendOutput(html);
-
-      outputEl.querySelectorAll('.copy-btn').forEach((btn) => {
-        btn.onclick = () => copyTextToClipboard(btn.dataset.copyVal, btn.dataset.copyLabel);
-      });
-    }
-
-    function cmdPwd() {
-      appendOutput(`<span class="text-sky-300">${escapeHtml(state.cwd)}</span>`);
-    }
-
-    function cmdLs(arg) {
-      const targetPath = resolvePath(arg || state.cwd);
-      const node = getVfsNode(targetPath);
-
-      if (!node) {
-        appendOutput(`<span class="text-rose-400">ls: cannot access '${escapeHtml(arg || '')}': No such file or directory</span>`);
-        return;
-      }
-
-      if (node.type === 'file') {
-        appendOutput(`<span class="text-slate-200">${escapeHtml(targetPath.split('/').pop())}</span>`);
-        return;
-      }
-
-      const entries = Object.entries(node.children || {});
-      if (entries.length === 0) {
-        appendOutput(`<span class="text-slate-500">(empty directory)</span>`);
-        return;
-      }
-
-      const chips = entries
-        .map(([name, child]) => {
-          if (child.type === 'dir') {
-            return `<button type="button" data-run="cd ${escapeHtml(name)}" class="quick-cmd rounded-md border border-sky-500/30 bg-sky-500/10 px-2.5 py-1 text-xs font-semibold text-sky-300 hover:bg-sky-500/20">${escapeHtml(name)}/</button>`;
-          }
-          const relPrefix = targetPath === state.cwd ? '' : `${targetPath.replace(/^\/home\/pradeep\/?/, '')}/`;
-          return `<button type="button" data-run="cat ${escapeHtml(relPrefix + name)}" class="quick-cmd rounded-md border border-slate-700/80 bg-slate-950/70 px-2.5 py-1 text-xs text-emerald-300 hover:border-emerald-400/50">${escapeHtml(name)}</button>`;
-        })
-        .join(' ');
-
-      appendOutput(`<div class="flex flex-wrap gap-2">${chips}</div>`);
-    }
-
-    function cmdCd(arg) {
-      const nextPath = resolvePath(arg || '~');
-      const node = getVfsNode(nextPath);
-
-      if (!node) {
-        appendOutput(`<span class="text-rose-400">bash: cd: ${escapeHtml(arg || '')}: No such file or directory</span>`);
-        return;
-      }
-      if (node.type !== 'dir') {
-        appendOutput(`<span class="text-rose-400">bash: cd: ${escapeHtml(arg || '')}: Not a directory</span>`);
-        return;
-      }
-
-      state.cwd = nextPath;
-      syncPromptPath();
-      appendOutput(`<span class="text-slate-400">cwd -&gt; <span class="text-sky-300">${escapeHtml(formatDisplayPath(state.cwd))}</span></span>`);
-    }
-
-    function cmdCat(arg) {
-      if (!arg) {
-        appendOutput(`<span class="text-amber-300">usage: cat &lt;filename&gt; (try: cat about.txt, cat certs.txt, or cat skills/cicd-and-containers.txt)</span>`);
-        return;
-      }
-
-      const targetPath = resolvePath(arg);
-      const node = getVfsNode(targetPath);
-
-      if (!node) {
-        appendOutput(`<span class="text-rose-400">cat: ${escapeHtml(arg)}: No such file or directory</span>`);
-        return;
-      }
-      if (node.type === 'dir') {
-        appendOutput(`<span class="text-rose-400">cat: ${escapeHtml(arg)}: Is a directory (try 'ls ${escapeHtml(arg)}')</span>`);
-        return;
-      }
-
-      const text = typeof node.content === 'function' ? node.content() : String(node.content);
-      appendOutput(
-        `<pre class="overflow-x-auto rounded-xl border border-slate-800 bg-slate-950/80 p-3.5 text-xs leading-relaxed text-slate-200">${escapeHtml(text)}</pre>`
-      );
-    }
-
-    /**
-     * Parses and executes a raw terminal command string.
-     */
-    function executeCommand(rawInput) {
-      const trimmed = rawInput.trim();
-      if (!trimmed) return;
-
-      if (state.history[state.history.length - 1] !== trimmed) {
-        state.history.push(trimmed);
-      }
-      state.historyIndex = state.history.length;
-
-      if (trimmed === 'clear') {
-        outputEl.innerHTML = '';
-        return;
-      }
-
-      appendOutput('', trimmed);
-
-      const parts = trimmed.split(/\s+/);
-      const cmd = parts[0].toLowerCase();
-      const args = parts.slice(1).join(' ');
-
-      switch (cmd) {
-        case 'help':
-        case '?':
-          cmdHelp();
-          break;
-        case 'about':
-        case 'whoami':
-          cmdAbout();
-          break;
-        case 'skills':
-          cmdSkills();
-          break;
-        case 'projects':
-          cmdProjects();
-          break;
-        case 'experience':
-        case 'exp':
-          cmdExperience();
-          break;
-        case 'certs':
-        case 'certifications':
-          cmdCerts();
-          break;
-        case 'resume':
-        case 'cv':
-          cmdResume();
-          break;
-        case 'contact':
-          cmdContact();
-          break;
-        case 'pwd':
-          cmdPwd();
-          break;
-        case 'ls':
-        case 'll':
-          cmdLs(args);
-          break;
-        case 'cd':
-          cmdCd(args);
-          break;
-        case 'cat':
-          cmdCat(args);
-          break;
-        case 'neofetch':
-        case 'motd':
-          renderWelcomeMotd();
-          break;
-        default:
-          appendOutput(
-            `<span class="text-rose-400">Command not found: '${escapeHtml(cmd)}'.</span> <span class="text-slate-400">Type <button type="button" data-run="help" class="quick-cmd text-sky-300 underline">help</button> to see available commands.</span>`
-          );
-          break;
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 6. TAB AUTOCOMPLETE FOR COMMANDS & VIRTUAL FILESYSTEM PATHS
-     * =========================================================================
-     */
-    function getAutocompleteCandidates(currentInput) {
-      const trimmedLeft = currentInput.replace(/^\s+/, '');
-      if (!trimmedLeft.includes(' ')) {
-        return AVAILABLE_COMMANDS.filter((c) => c.startsWith(trimmedLeft.toLowerCase()));
-      }
-
-      const lastSpaceIdx = currentInput.lastIndexOf(' ');
-      const prefixBeforeArg = currentInput.slice(0, lastSpaceIdx + 1);
-      const partialArg = currentInput.slice(lastSpaceIdx + 1);
-
-      const dirSlashIdx = partialArg.lastIndexOf('/');
-      const dirPart = dirSlashIdx >= 0 ? partialArg.slice(0, dirSlashIdx + 1) : '';
-      const filePrefix = dirSlashIdx >= 0 ? partialArg.slice(dirSlashIdx + 1) : partialArg;
-
-      const lookupDirPath = resolvePath(dirPart || '.');
-      const dirNode = getVfsNode(lookupDirPath);
-      if (!dirNode || dirNode.type !== 'dir') return [];
-
-      return Object.entries(dirNode.children || {})
-        .filter(([name]) => name.startsWith(filePrefix))
-        .map(([name, child]) => {
-          const suffix = child.type === 'dir' ? '/' : '';
-          return `${prefixBeforeArg}${dirPart}${name}${suffix}`;
-        });
-    }
-
-    /**
-     * =========================================================================
-     * 7. PLAIN / RECRUITER VIEW RENDERER (Toggleable Alternative)
-     * =========================================================================
-     */
-    function renderClassicView() {
-      const p = PORTFOLIO_DATA.profile;
-      classicViewEl.innerHTML = `
-        <div class="mx-auto max-w-4xl space-y-8">
-          <div class="flex flex-wrap items-start justify-between gap-4 border-b border-slate-800 pb-6">
-            <div class="space-y-1.5">
-              <p class="text-xs font-semibold uppercase tracking-wider text-emerald-400">${escapeHtml(p.roleTarget)}</p>
-              <h1 class="text-2xl font-bold text-white sm:text-3xl">${escapeHtml(p.fullName)}</h1>
-              <p class="text-sm text-slate-400">${escapeHtml(p.degree)}</p>
-              <p class="text-xs text-slate-400">${escapeHtml(p.university)} • ${escapeHtml(p.location)}</p>
-              <p class="text-xs text-amber-300 font-medium">${escapeHtml(p.availability)} • ${escapeHtml(p.languages)}</p>
-            </div>
-            <div class="flex flex-wrap gap-2">
-              <button id="classic-dl-cv" type="button" class="rounded-lg bg-emerald-500 px-3.5 py-2 text-xs font-semibold text-slate-950 transition hover:bg-emerald-400">
-                Download CV Summary
-              </button>
-              <a href="${escapeHtml(p.github)}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700">
-                GitHub ↗
-              </a>
-              <a href="${escapeHtml(p.linkedin)}" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-slate-700 bg-slate-800 px-3.5 py-2 text-xs font-semibold text-slate-200 transition hover:bg-slate-700">
-                LinkedIn ↗
-              </a>
-            </div>
-          </div>
-
-          <section class="space-y-2">
-            <h2 class="text-base font-semibold text-sky-300">Profile</h2>
-            <p class="text-sm leading-relaxed text-slate-300">${escapeHtml(p.summary)}</p>
-          </section>
-
-          <section class="space-y-3">
-            <h2 class="text-base font-semibold text-sky-300">Experience</h2>
-            <div class="space-y-4">
-              ${PORTFOLIO_DATA.experience
-                .map(
-                  (e) => `
-                <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                      <h3 class="text-sm font-bold text-white">${escapeHtml(e.role)}</h3>
-                      <p class="text-xs text-slate-400">${escapeHtml(e.org)}</p>
-                    </div>
-                    <span class="rounded bg-slate-800 px-2.5 py-0.5 text-xs text-amber-300">${escapeHtml(e.period)}</span>
-                  </div>
-                  <ul class="space-y-1.5 text-xs leading-relaxed text-slate-300">
-                    ${e.highlights.map((h) => `<li>• ${escapeHtml(h)}</li>`).join('')}
-                  </ul>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </section>
-
-          <section class="space-y-3">
-            <h2 class="text-base font-semibold text-sky-300">Technical Skills</h2>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-              ${Object.entries(PORTFOLIO_DATA.skills)
-                .map(
-                  ([group, items]) => `
-                <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-                  <h3 class="mb-2 text-xs font-bold uppercase tracking-wide text-emerald-300">${escapeHtml(group.replace('.txt', '').replace(/-/g, ' & '))}</h3>
-                  <ul class="space-y-1.5 text-xs leading-relaxed text-slate-300">
-                    ${items.map((i) => `<li>• ${escapeHtml(i)}</li>`).join('')}
-                  </ul>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </section>
-
-          <section class="space-y-3">
-            <h2 class="text-base font-semibold text-sky-300">Relevant Projects</h2>
-            <div class="space-y-4">
-              ${PORTFOLIO_DATA.projects
-                .map(
-                  (proj) => `
-                <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4 space-y-2">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <h3 class="text-sm font-bold text-white">${escapeHtml(proj.title)}</h3>
-                    <span class="text-xs text-sky-400">${escapeHtml(proj.stack.join(' • '))}</span>
-                  </div>
-                  <p class="text-xs text-slate-300"><strong class="text-slate-100">Context:</strong> ${escapeHtml(proj.problem)}</p>
-                  <p class="text-xs text-slate-300"><strong class="text-slate-100">Implementation:</strong> ${escapeHtml(proj.solution)}</p>
-                  <p class="text-xs text-emerald-300"><strong>Impact:</strong> ${escapeHtml(proj.outcome)}</p>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-          </section>
-
-          <section class="space-y-3 border-t border-slate-800 pt-5">
-            <h2 class="text-base font-semibold text-sky-300">Certifications &amp; Contact</h2>
-            <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
-              ${PORTFOLIO_DATA.certifications
-                .map(
-                  (g) => `
-                <div class="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
-                  <h3 class="mb-2 text-xs font-bold text-teal-300">${escapeHtml(g.category)}</h3>
-                  <ul class="space-y-1 text-xs text-slate-300">
-                    ${g.items.map((c) => `<li>• ${escapeHtml(c)}</li>`).join('')}
-                  </ul>
-                </div>
-              `
-                )
-                .join('')}
-            </div>
-            <p class="pt-2 text-xs text-slate-400">
-              Email: <span class="text-sky-300 font-medium">${escapeHtml(p.email)}</span> •
-              Mobile: <span class="text-amber-300 font-medium">${escapeHtml(p.phone)}</span> •
-              Location: <span class="text-slate-200">${escapeHtml(p.location)}</span>
-            </p>
-          </section>
-        </div>
-      `;
-
-      const dlBtn = classicViewEl.querySelector('#classic-dl-cv');
-      if (dlBtn) dlBtn.addEventListener('click', triggerSampleResumeDownload);
-    }
-
-    function setViewMode(mode) {
-      state.viewMode = mode;
-      if (mode === 'classic') {
-        renderClassicView();
-        terminalViewEl.classList.add('hidden');
-        classicViewEl.classList.remove('hidden');
-        btnClassicMode.className =
-          'rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/30 focus:outline-none focus:ring-2 focus:ring-sky-400';
-        btnTerminalMode.className =
-          'rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400';
-      } else {
-        classicViewEl.classList.add('hidden');
-        terminalViewEl.classList.remove('hidden');
-        btnTerminalMode.className =
-          'rounded-lg border border-sky-400/50 bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/30 focus:outline-none focus:ring-2 focus:ring-sky-400';
-        btnClassicMode.className =
-          'rounded-lg border border-slate-700 bg-slate-800/80 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:bg-slate-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-400';
-        inputEl.focus();
-      }
-    }
-
-    /**
-     * =========================================================================
-     * 8. EVENT LISTENERS & INITIALIZATION
-     * =========================================================================
-     */
-    formEl.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = inputEl.value;
-      inputEl.value = '';
-      executeCommand(val);
-    });
-
-    inputEl.addEventListener('keydown', (e) => {
-      // Ctrl+L clears terminal output cleanly
-      if (e.ctrlKey && e.key.toLowerCase() === 'l') {
-        e.preventDefault();
-        executeCommand('clear');
-        return;
-      }
-
-      // Command history navigation with Up/Down arrow keys
-      if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        if (state.history.length > 0 && state.historyIndex > 0) {
-          state.historyIndex -= 1;
-          inputEl.value = state.history[state.historyIndex];
-        } else if (state.history.length > 0 && state.historyIndex === -1) {
-          state.historyIndex = state.history.length - 1;
-          inputEl.value = state.history[state.historyIndex];
-        }
-      } else if (e.key === 'ArrowDown') {
-        e.preventDefault();
-        if (state.historyIndex >= 0 && state.historyIndex < state.history.length - 1) {
-          state.historyIndex += 1;
-          inputEl.value = state.history[state.historyIndex];
-        } else {
-          state.historyIndex = state.history.length;
-          inputEl.value = '';
-        }
-      } else if (e.key === 'Tab') {
-        e.preventDefault();
-        const matches = getAutocompleteCandidates(inputEl.value);
-        if (matches.length === 1) {
-          inputEl.value = matches[0].endsWith('/') ? matches[0] : `${matches[0]} `;
-        } else if (matches.length > 1) {
-          appendOutput(
-            `<span class="text-slate-400">Matches:</span> <span class="text-sky-300">${escapeHtml(matches.map((m) => m.split(/\s+/).pop()).join('  '))}</span>`,
-            inputEl.value
-          );
-        }
-      }
-    });
-
-    // Event delegation for clickable quick-commands anywhere inside the app
-    document.addEventListener('click', (e) => {
-      const target = e.target.closest('.quick-cmd');
-      if (target && target.dataset.run) {
-        if (state.viewMode !== 'terminal') {
-          setViewMode('terminal');
-        }
-        executeCommand(target.dataset.run);
-        inputEl.focus();
-      }
-    });
-
-    btnClearTerminal.addEventListener('click', () => {
-      outputEl.innerHTML = '';
-      renderWelcomeMotd();
-      inputEl.focus();
-    });
-
-    btnTerminalMode.addEventListener('click', () => setViewMode('terminal'));
-    btnClassicMode.addEventListener('click', () => setViewMode('classic'));
-
-    // Clicking inside the terminal window (unless selecting text) focuses the prompt
-    terminalViewEl.addEventListener('click', (e) => {
-      const selection = window.getSelection ? window.getSelection().toString() : '';
-      if (!selection && !e.target.closest('a, button')) {
-        inputEl.focus();
-      }
-    });
-
-    // Boot sequence on page load
-    window.addEventListener('DOMContentLoaded', () => {
-      syncPromptPath();
-      renderWelcomeMotd();
-      inputEl.focus();
-    });
-  </script>
+  <script src="js/data.js"></script>
+  <script src="js/portfolio.js"></script>
+  <script src="js/terminal.js"></script>
 </body>
 </html>
